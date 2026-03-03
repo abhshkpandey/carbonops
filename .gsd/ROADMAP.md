@@ -1,11 +1,11 @@
 # ROADMAP.md
 
-> **Current Phase**: Not started
+> **Current Phase**: Phase 2 (Engine Core)
 > **Milestone**: v1.0 MVP
 
 ## Must-Haves (from SPEC)
-- [ ] Next.js + FastAPI Monorepo
-- [ ] PostGIS database configured
+- [x] Next.js + FastAPI Monorepo
+- [x] PostGIS database configured
 - [ ] EE DataHarvester
 - [ ] Prithvi-EO-2.0 Biomass Inference
 - [ ] MCMC Risk Engine (Encroachment, Fire, Degradation)
@@ -14,7 +14,7 @@
 ## Phases
 
 ### Phase 1: Infrastructure & Database Foundation
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Scaffold the monorepo, set up FastAPI, Next.js, and configure Supabase with the `carbon_projects` PostGIS table. Initialize Redis for async tasks.
 **Requirements**: REQ-01, REQ-02, REQ-09
 
