@@ -1,16 +1,16 @@
 # STATE.md
 
 > **Status**: IN PROGRESS
-> **Current Phase**: Phase 3 (Probabilistic Risk Simulation)
+> **Current Phase**: Phase 4 (Full-stack Integration & UI)
 
 ## Current Position
 - **Phase**: 4
-- **Task**: Planning complete
-- **Status**: Ready for execution
+- **Task**: Execution Complete
+- **Status**: Verified
 
 ## Last Session Summary
-Phase 3 executed successfully. Developed the NumPy-based `RiskSimulator` running 10,000 MCMC iterations to calculate compounding destruction/degradation risks. Integrated Harvester -> Estimator -> Simulator into the ARQ async background worker pipeline.
+Phase 4 executed successfully. Built the Mapbox GL JS 3D map interface, the `ConfidenceRibbon` Recharts visualization, and wired them to the backend MCMC engine via async proxy API routes and polling hooks.
 
 ## Next Steps
-1. /discuss-phase 4 (optional)
-2. /execute 4
+1. The MVP is functionally complete.
+2. /complete-milestone

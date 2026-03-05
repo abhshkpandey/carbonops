@@ -1,103 +1,84 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
+import { Activity, Loader2 } from 'lucide-react';
+import { useSimulation } from '@/hooks/useSimulation';
+import ConfidenceRibbon from '@/components/ConfidenceRibbon';
+
+// Dynamically import the Map to avoid SSR issues with Mapbox window object
+const MapComponent = dynamic(() => import('@/components/Map'), {
+  ssr: false,
+  loading: () => <div className="w-full h-screen bg-neutral-900 flex items-center justify-center text-white"><Loader2 className="w-8 h-8 animate-spin text-emerald-500" /></div>
+});
+
+export default function Dashboard() {
+  const [polygon, setPolygon] = useState<any | null>(null);
+  const { status, error, result, triggerSimulation } = useSimulation();
+
+  const handlePolygonComplete = (geojson: any) => {
+    console.log("Polygon Drawn:", geojson);
+    setPolygon(geojson);
+    triggerSimulation(geojson);
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="relative w-full h-screen overflow-hidden bg-neutral-900 text-white font-sans">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* 3D Terrian Map Background */}
+      <div className="absolute inset-0 z-0">
+        <MapComponent onPolygonComplete={handlePolygonComplete} />
+      </div>
+
+      {/* Floating UI Panel */}
+      <div className="absolute top-4 left-4 z-10 w-96 bg-neutral-900/90 backdrop-blur-md border border-neutral-700 rounded-xl shadow-2xl p-6 flex flex-col gap-4">
+        <div className="flex items-center gap-3 border-b border-neutral-700 pb-4">
+          <div className="p-2 bg-emerald-500/20 rounded-lg">
+            <Activity className="w-6 h-6 text-emerald-400" />
+          </div>
+          <div>
+            <h1 className="text-xl font-bold tracking-tight">CarbonOps</h1>
+            <p className="text-xs text-neutral-400 uppercase tracking-widest">Risk Command Center</p>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        <div className="space-y-4">
+          <div className="bg-neutral-800/50 rounded-lg p-4 border border-neutral-700/50">
+            <h3 className="text-sm font-medium text-neutral-300 mb-2">Step 1: Define Target Area</h3>
+            <p className="text-sm text-neutral-400">
+              Use the polygon tool on the map to draw the boundary of the forest project.
+            </p>
+          </div>
+
+          {(status === "loading" || status === "polling") && (
+            <div className="bg-emerald-900/20 border border-emerald-800/50 rounded-lg p-4 flex items-center gap-4">
+              <Loader2 className="w-5 h-5 animate-spin text-emerald-400" />
+              <div>
+                <h3 className="text-sm font-medium text-emerald-400">Running AI Engines</h3>
+                <p className="text-xs text-neutral-400">Harvesting data & simulating MCMC risk...</p>
+              </div>
+            </div>
+          )}
+
+          {status === "error" && (
+            <div className="bg-red-900/20 border border-red-800/50 rounded-lg p-4">
+              <h3 className="text-sm font-medium text-red-500 mb-2">Simulation Failed</h3>
+              <p className="text-xs text-neutral-400">{error || "Unknown error occurred"}</p>
+            </div>
+          )}
+
+          {status === "complete" && result && result.result && (
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <ConfidenceRibbon
+                rating={result.result.results.carbon_credit_rating}
+                baseline={result.result.results.baseline_biomass_t_ha}
+                riskAdjusted={result.result.results.risk_adjusted_biomass_t_ha}
+                survivalProb={result.result.results.metrics.survival_probability}
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </main>
   );
 }

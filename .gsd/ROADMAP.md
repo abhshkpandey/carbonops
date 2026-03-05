@@ -9,7 +9,7 @@
 - [x] EE DataHarvester
 - [x] Prithvi-EO-2.0 Biomass Inference
 - [x] MCMC Risk Engine (Encroachment, Fire, Degradation)
-- [ ] Mapbox 3D Drawing & Confidence Ribbon UI
+- [x] Mapbox 3D Drawing & Confidence Ribbon UI
 
 ## Phases
 
@@ -29,6 +29,6 @@
 **Requirements**: REQ-05
 
 ### Phase 4: Full-Stack Integration & UI
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Expose the backend engines via async FastAPI webhooks. Build the Mapbox GL JS frontend for polygon drawing, poll for task completion, and render the Confidence Ribbon visualizing the MCMC simulation output vs. predicted sequestration.
 **Requirements**: REQ-06, REQ-07, REQ-08
