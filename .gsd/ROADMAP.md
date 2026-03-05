@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-> **Current Phase**: Phase 3 (Probabilistic Risk Simulation)
+> **Current Phase**: Phase 4 (Full-Stack Integration & UI)
 > **Milestone**: v1.0 MVP
 
 ## Must-Haves (from SPEC)
@@ -8,7 +8,7 @@
 - [x] PostGIS database configured
 - [x] EE DataHarvester
 - [x] Prithvi-EO-2.0 Biomass Inference
-- [ ] MCMC Risk Engine (Encroachment, Fire, Degradation)
+- [x] MCMC Risk Engine (Encroachment, Fire, Degradation)
 - [ ] Mapbox 3D Drawing & Confidence Ribbon UI
 
 ## Phases
@@ -24,7 +24,7 @@
 **Requirements**: REQ-03, REQ-04
 
 ### Phase 3: Probabilistic Risk Simulation
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Develop the NumPy MCMC engine running 10,000 Monte Carlo iterations. Calculate State-transition probabilities for Fire, Encroachment, and Water Stress to derive a Carbon Credit Rating (AAA to C).
 **Requirements**: REQ-05
 
