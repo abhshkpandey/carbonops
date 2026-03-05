@@ -1,13 +1,13 @@
 # ROADMAP.md
 
-> **Current Phase**: Phase 2 (Engine Core)
+> **Current Phase**: Phase 3 (Probabilistic Risk Simulation)
 > **Milestone**: v1.0 MVP
 
 ## Must-Haves (from SPEC)
 - [x] Next.js + FastAPI Monorepo
 - [x] PostGIS database configured
-- [ ] EE DataHarvester
-- [ ] Prithvi-EO-2.0 Biomass Inference
+- [x] EE DataHarvester
+- [x] Prithvi-EO-2.0 Biomass Inference
 - [ ] MCMC Risk Engine (Encroachment, Fire, Degradation)
 - [ ] Mapbox 3D Drawing & Confidence Ribbon UI
 
@@ -19,7 +19,7 @@
 **Requirements**: REQ-01, REQ-02, REQ-09
 
 ### Phase 2: Engine Core (Data Harvesting & Inference)
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Build the Python backend pipelines. This involves Earth Engine auth/fetching for Sentinel & GEDI, parsing into a 4D Data Cube, and running the Hugging Face Prithvi-EO PyTorch model.
 **Requirements**: REQ-03, REQ-04
 
