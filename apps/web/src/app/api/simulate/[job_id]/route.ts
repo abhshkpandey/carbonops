@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const ENGINE_URL = process.env.NEXT_PUBLIC_ENGINE_API_URL || "http://127.0.0.1:8000";
+
 export async function GET(
     req: NextRequest,
     { params }: { params: { job_id: string } }
@@ -8,7 +10,7 @@ export async function GET(
         const { job_id } = await params;
 
         // Pass the GET request to FastAPI
-        const response = await fetch(`http://127.0.0.1:8000/api/v1/projects/simulate/${job_id}`, {
+        const response = await fetch(`${ENGINE_URL}/api/v1/projects/simulate/${job_id}`, {
             method: "GET",
             // Add no-cache explicitly since Next.js fetches are aggressively cached by default
             cache: "no-store",
