@@ -50,15 +50,47 @@ class BiomassEstimator:
         logger.info(f"Running inference on data cube. Mock mode: {self.is_mock}")
         
         if not self.is_mock and self.model:
-            # MVP Comment: Actual inference tensor conversion goes here
-            # tensor_input = torch.tensor(data_cube['data_shape']) 
-            # with torch.no_grad():
-            #     output = self.model(tensor_input)
             pass
             
-        # Return a simulated biomass density between 80 and 350 tons/ha
-        # In the MVP, we use this as the starting un-risked baseline
-        mock_density = round(random.uniform(80.5, 350.2), 2)
+        # Return a simulated biomass density between 120 and 350 tons/ha
+        mock_density = round(random.uniform(120.0, 350.2), 2)
         logger.info(f"Predicted baseline biomass: {mock_density} t/ha")
-        
         return mock_density
+
+    def get_heatmap_grid(self, center_lon: float, center_lat: float, baseline_biomass: float) -> list:
+        """
+        Returns a list of GeoJSON points with carbon density values for the Mapbox heatmap overlay.
+        Simulates a realistic 15x15 grid with spatial variation around the polygon centroid.
+        In production, this would be derived from Prithvi EO 2.0 output tensors.
+        """
+        import math
+        import numpy as np
+
+        grid_size = 15
+        # ~0.004 degrees per grid cell ≈ ~450m at equator
+        cell_deg = 0.004
+        offset = (grid_size // 2) * cell_deg
+
+        # Simulate biomass heatmap with realistic spatial variation:
+        # Dense core (high carbon), tapering toward edges with hotspots
+        points = []
+        for row in range(grid_size):
+            for col in range(grid_size):
+                lon = center_lon - offset + col * cell_deg
+                lat = center_lat - offset + row * cell_deg
+
+                # Distance from center as a fraction [0..1]
+                dist = math.sqrt(((col - grid_size // 2) / (grid_size / 2)) ** 2 +
+                                  ((row - grid_size // 2) / (grid_size / 2)) ** 2)
+                dist = min(dist, 1.0)
+
+                # High carbon at center, lower at edges, with noise
+                carbon = baseline_biomass * (1 - 0.6 * dist) + random.gauss(0, 15)
+                carbon = max(50.0, min(400.0, carbon))
+
+                points.append({
+                    "lon": round(lon, 6),
+                    "lat": round(lat, 6),
+                    "value": round(carbon, 1)
+                })
+        return points

@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const ENGINE_URL = process.env.NEXT_PUBLIC_ENGINE_API_URL || "http://127.0.0.1:8000";
+const ENGINE_URL = process.env.NEXT_PUBLIC_ENGINE_API_URL || "http://127.0.0.1:8002";
 
 export async function GET(
     req: NextRequest,
-    { params }: { params: { job_id: string } }
+    { params }: { params: Promise<{ job_id: string }> }
 ) {
     try {
         const { job_id } = await params;

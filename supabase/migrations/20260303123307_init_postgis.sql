@@ -5,7 +5,7 @@ create extension if not exists postgis schema extensions;
 create table public.carbon_projects (
     id uuid default gen_random_uuid() primary key,
     name text not null,
-    geom geography(POLYGON, 4326),
+    geom extensions.geography(POLYGON, 4326),
     risk_results jsonb default '{}'::jsonb not null,
     created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );

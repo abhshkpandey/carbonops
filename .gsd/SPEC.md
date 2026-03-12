@@ -11,6 +11,7 @@ To build the MVP for "CarbonOps," a forest digital twin and risk-rating engine t
 3. **AI Inference**: Integrate the `ibm-nasa-geospatial/Prithvi-EO-2.0-600M` model via PyTorch to predict biomass.
 4. **Probabilistic Risk Engine**: Create a NumPy-based MCMC engine (10,000 iterations) to evaluate Markov state-transition probabilities for land-use change risks, generating a "Carbon Credit Rating" (AAA to C).
 5. **Interactive Dashboard**: Construct a 3D Mapbox GL JS UI allowing users to draw polygons, trigger async webhook simulations, and visualize results via a "Confidence Ribbon" chart.
+6. **Data Collection & PDF Reporting**: Collect extensive company/consultant metadata, track specific lat/long via geocoder, and generate branded Alethe Consulting PDF reports from an Admin history panel.
 
 ## Non-Goals (Out of Scope)
 - Full production deployment with redundant global load balancing (MVP scope).
@@ -33,3 +34,8 @@ To build the MVP for "CarbonOps," a forest digital twin and risk-rating engine t
 - [ ] Prithvi-EO-2.0 inference pipeline successfully running on a harvested data cube.
 - [ ] MCMC simulation producing a risk-adjusted rating (AAA to C) based on input probabilities.
 - [ ] Frontend successfully sending a polygon to the backend, tracking async task status, and rendering the Confidence Ribbon chart.
+- [ ] User Registration captures extended company and representative metadata.
+- [ ] Map includes UI to center on address/coordinates automatically.
+- [ ] Pre-simulation form captures project name, consultant, client, and turnover.
+- [ ] Admin panel lists all past simulations for the company.
+- [ ] PDF generation synthesizes all data, charts, and map with Alethe Consulting branding.
